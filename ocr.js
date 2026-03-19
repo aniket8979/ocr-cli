@@ -2,7 +2,15 @@ const Tesseract = require('tesseract.js');
 const path = require('path');
 
 // Get the image path from the CLI arguments
-const imagePath = process.argv[2];
+let imagePath = process.argv[2];
+if (imagePath.includes("file")){ 
+  let filepath = imagePath.split(":");
+  console.log("filepath",filepath);
+  
+  imagePath = filepath[1]
+  console.log(imagePath);
+
+}
 
 if (!imagePath) {
   console.error("Error: Please provide a path to an image file.");
